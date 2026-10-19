@@ -1,0 +1,68 @@
+<?php
+/**
+ * quote-submit.php 설정 예시
+ *
+ * 사용법:
+ * 1. 이 파일을 quote_config.php 로 복사 (서버의 public_html/ 에)
+ * 2. 필요한 값만 채움. 빠진 값은 quote-submit.php 의 기본값 사용
+ * 3. quote_config.php 는 .gitignore 되어 있으므로 커밋되지 않음
+ *
+ * Slack Webhook URL 은 비워두면 환경 변수 SLACK_WEBHOOK_URL → slack_webhook_config.php 순으로 찾습니다.
+ */
+return [
+    // 'slack_webhook_url' => 'https://hooks.slack.com/services/...',
+
+    'mail' => [
+        // none: 확인 메일 안 보냄 / resend: Resend API (권장) / mail: 서버 PHP mail() (스팸함 가능성 높음)
+        'driver' => 'none',
+        'from' => 'Korea Bus Charter <quote@koreabuscharter.com>', // resend 는 도메인 인증 필요
+        'reply_to' => 'info@koreabuscharter.com',                  // 고객 답장이 도착할 주소
+        'bcc' => '',                                               // 내부 보관용 사본 (선택)
+        'resend_api_key' => '',                                    // https://resend.com/api-keys
+    ],
+
+    // Slack 의 업체 회신 폼 링크에 쓰는 사이트 주소
+    // 'site_url' => 'https://koreabuscharter.com',
+
+    // 업체 회신 링크 서명용 비밀키. 비워두면 quote-data/secret.key 를 자동 생성해 사용
+    // 'secret' => '',
+
+    // 서비스 DB (Cloudways 앱 DB, MariaDB/MySQL). 설정하면 관리센터가 관리자 계정(아이디 로그인)·역할·권한으로 동작합니다.
+    // 값은 Cloudways → 앱 → Access Details → MySQL Access 에서 확인 (host 는 localhost).
+    // 환경 변수 DATABASE_URL=mysql://user:pass@host:3306/db 로 줘도 됩니다.
+    // 테이블은 첫 접속 때 migrations/ 가 자동으로 만듭니다. 설계: docs/DB_설계.md
+    // 'db' => [
+    //     'host' => 'localhost',
+    //     'name' => '',
+    //     'user' => '',
+    //     'password' => '',
+    // ],
+
+    // 내부 관리자 페이지(admin.html) 비밀번호. 터미널에서 아래처럼 해시를 만들어 붙여넣으세요:
+    //   php -r "echo password_hash('원하는비밀번호', PASSWORD_DEFAULT), PHP_EOL;"
+    // DB 가 없으면 이 비밀번호 하나로 로그인합니다. DB 를 쓰면 첫 최고관리자를 만들 때 확인용으로 한 번 씁니다.
+    // 둘 다 비워두면 관리자 페이지는 꺼집니다.
+    // 'admin_password_hash' => '',
+
+    // 업체 요청 메일에 표시할 우리 연락처 (업체가 카톡·전화로 회신할 때)
+    // 'contact_phone' => '010-0000-0000',
+    // 'contact_kakao' => '@koreabuscharter',
+
+    // 온라인 카드 결제 (토스페이먼츠 결제창). 토스 개발자센터 > API 키 > "API 개별 연동 키"
+    // 테스트 키(test_ck_/test_sk_)로는 실제 돈이 나가지 않습니다. 라이브 키는 계약·심사 후 발급.
+    // 예약금 비율은 quote-policy.json 의 deposit 에서 (꺼져 있으면 전액 결제)
+    // 'payment' => [
+    //     'driver' => 'toss',              // none 이면 결제 버튼이 나오지 않음
+    //     'toss_client_key' => 'live_ck_...',
+    //     'toss_secret_key' => 'live_sk_...', // 절대 공개하지 말 것
+    // ],
+
+    // 업체 견적 → 고객 견적 기본 마진(%)
+    // 'margin_percent' => 10,
+
+    // 접수 백업 위치 (기본: public_html/quote-data, 웹 접근 차단 .htaccess 자동 생성)
+    // 'data_dir' => '/home/master/applications/APP/private_html/quote-data',
+
+    // 같은 IP 에서 10분에 5건까지
+    'rate_limit' => ['max' => 5, 'window' => 600],
+];

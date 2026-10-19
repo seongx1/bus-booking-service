@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>관리센터 | Korea Bus Charter</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <!-- 견적 상세(quote-admin.js)가 사이트 공통 스타일을 쓰므로 먼저 불러오고, 관리센터 스타일로 덮어씀 -->
+    <link rel="stylesheet" href="../css/styles_v2.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 로그인 · 첫 설정 · 초대 수락/비밀번호 재설정 · 비밀번호 찾기 (한 카드 안에서 바꿔 보여줌) -->
+    <main class="ad-login" data-login hidden>
+        <div class="ad-card ad-login-card">
+            <h1>K-BUS CHARTER 관리센터</h1>
+            <p class="ad-error" data-login-error hidden></p>
+            <p class="ad-ok" data-login-ok hidden></p>
+
+            <form data-auth="login">
+                <p data-login-hint>아이디와 비밀번호를 입력하세요.</p>
+                <input type="text" name="login" autocomplete="username" placeholder="아이디 또는 이메일" aria-label="아이디 또는 이메일" data-login-id>
+                <input type="password" name="password" autocomplete="current-password" required placeholder="비밀번호" aria-label="비밀번호">
+                <button type="submit" class="ad-btn ad-btn-primary">로그인</button>
+                <button type="button" class="ad-link" data-auth-go="forgot" data-forgot-link>비밀번호를 잊으셨나요?</button>
+            </form>
+
+            <form data-auth="setup" hidden>
+                <p>처음 쓰는 관리센터입니다. 최고관리자 계정을 만드세요. 확인을 위해 지금까지 쓰던 관리자 비밀번호를 한 번 입력합니다.</p>
+                <label>지금까지 쓰던 관리자 비밀번호<input type="password" name="legacy_password" required autocomplete="off"></label>
+                <label>아이디 <small>영문 소문자·숫자·. _ - 3~30자</small><input type="text" name="login_id" required pattern="[a-z0-9._\-]{3,30}" autocomplete="username" autocapitalize="off"></label>
+                <label>이름<input type="text" name="name" required maxlength="50"></label>
+                <label>이메일 <small>비밀번호를 잊었을 때 재설정 메일이 갑니다</small><input type="email" name="email" required autocomplete="email"></label>
+                <label>새 비밀번호 <small>10자 이상</small><input type="password" name="password" required minlength="10" autocomplete="new-password"></label>
+                <button type="submit" class="ad-btn ad-btn-primary">최고관리자 만들기</button>
+            </form>
+
+            <form data-auth="token" hidden>
+                <p data-token-hint></p>
+                <label>새 비밀번호 <small>10자 이상</small><input type="password" name="password" required minlength="10" autocomplete="new-password"></label>
+                <label>새 비밀번호 확인<input type="password" name="password2" required minlength="10" autocomplete="new-password"></label>
+                <button type="submit" class="ad-btn ad-btn-primary">비밀번호 정하고 시작하기</button>
+            </form>
+
+            <form data-auth="forgot" hidden>
+                <p>아이디나 이메일을 입력하면 비밀번호 재설정 링크를 메일로 보냅니다.</p>
+                <input type="text" name="login" required placeholder="아이디 또는 이메일" aria-label="아이디 또는 이메일" autocomplete="username">
+                <button type="submit" class="ad-btn ad-btn-primary">재설정 메일 받기</button>
+                <button type="button" class="ad-link" data-auth-go="login">로그인으로 돌아가기</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- 관리 화면 -->
+    <div data-app hidden>
+        <header class="ad-topbar">
+            <div class="ad-brand">
+                <button type="button" class="ad-menu-toggle" data-menu-toggle aria-label="메뉴">☰</button>
+                K-BUS CHARTER <small>관리센터</small>
+            </div>
+            <div class="ad-topbar-right">
+                <a class="ad-topbar-btn" href="index_v2_ko.html" target="_blank" rel="noopener" style="text-decoration:none">사이트 보기</a>
+                <span class="ad-divider"></span>
+                <a class="ad-topbar-btn" href="#me" data-panel-link="me" data-me-name style="text-decoration:none" title="내 정보 · 비밀번호 변경"></a>
+                <button type="button" class="ad-topbar-btn" data-logout>로그아웃</button>
+            </div>
+        </header>
+
+        <nav class="ad-sidebar" data-sidebar>
+            <div class="ad-group-title">견적 관리</div>
+            <ul class="ad-nav" data-nav>
+                <li data-mine-item hidden><a href="#mine" data-view="mine">내 담당 <span class="ad-nav-count" data-count="mine"></span></a></li>
+                <li><a href="#all" data-view="all">전체 견적 <span class="ad-nav-count" data-count="all"></span></a></li>
+                <li><a href="#active" data-view="active">진행 중 <span class="ad-nav-count" data-count="active"></span></a></li>
+                <li><a href="#needs_reply" data-view="needs_reply">답장 필요 <span class="ad-nav-count alert" data-count="needs_reply"></span></a></li>
+                <li><a href="#booked" data-view="booked">예약 확정 <span class="ad-nav-count" data-count="booked"></span></a></li>
+                <li><a href="#closed" data-view="closed">종료 <span class="ad-nav-count" data-count="closed"></span></a></li>
+            </ul>
+            <div class="ad-group-title">설정</div>
+            <ul class="ad-nav">
+                <li><a href="#pricing" data-panel-link="pricing">표준 요금</a></li>
+            </ul>
+            <div data-perm-group="admin.manage audit.view">
+                <div class="ad-group-title">관리자</div>
+                <ul class="ad-nav">
+                    <li data-perm="admin.manage"><a href="#admins" data-panel-link="admins">관리자 계정</a></li>
+                    <li data-perm="admin.manage"><a href="#roles" data-panel-link="roles">역할·권한</a></li>
+                    <li data-perm="audit.view"><a href="#audit" data-panel-link="audit">작업 기록</a></li>
+                </ul>
+            </div>
+            <div class="ad-group-title">바로가기</div>
+            <ul class="ad-nav">
+                <li><a href="index_v2_ko.html" target="_blank" rel="noopener">견적 폼 (한국어)</a></li>
+                <li><a href="index_v2.html" target="_blank" rel="noopener">견적 폼 (영어)</a></li>
+                <li><a href="quote-policy.json" target="_blank" rel="noopener">견적 정책 보기</a></li>
+                <li><a href="partner.html" target="_blank" rel="noopener">업체 페이지 (링크 받기 화면)</a></li>
+            </ul>
+        </nav>
+
+        <main class="ad-page">
+            <div data-list>
+            <div class="ad-page-header">
+                <div>
+                    <h1 class="ad-page-title" data-title>전체 견적</h1>
+                    <p class="ad-page-sub" data-updated></p>
+                </div>
+                <div class="ad-actions">
+                    <button type="button" class="ad-btn" data-refresh>새로고침</button>
+                    <button type="button" class="ad-btn" data-export>CSV 다운로드</button>
+                </div>
+            </div>
+
+            <div class="ad-card ad-summary" data-summary></div>
+
+            <div class="ad-card">
+                <div class="ad-toolbar">
+                    <div class="ad-tabs" data-tabs></div>
+                    <div class="ad-filters">
+                        <select class="ad-select" data-type aria-label="유형">
+                            <option value="">모든 유형</option>
+                            <option value="airport">공항 픽업·샌딩</option>
+                            <option value="transfer">1회 이동</option>
+                            <option value="day">하루 대절</option>
+                            <option value="multi">여러 날 대절</option>
+                            <option value="other">기타·미정</option>
+                        </select>
+                        <select class="ad-select" data-sort aria-label="정렬">
+                            <option value="received">최근 접수 순</option>
+                            <option value="activity">최근 활동 순</option>
+                            <option value="trip">이용일 빠른 순</option>
+                        </select>
+                        <label class="ad-search">🔍<input type="search" data-search placeholder="이름, 이메일, 접수번호, 단체명"></label>
+                    </div>
+                </div>
+                <div class="ad-table-wrap">
+                    <table class="ad-table">
+                        <thead>
+                            <tr>
+                                <th>접수</th>
+                                <th>고객</th>
+                                <th>유형 · 이용일</th>
+                                <th>인원 · 추천 차량</th>
+                                <th class="num">업체 회신</th>
+                                <th class="num">고객 견적</th>
+                                <th>상태</th>
+                                <th>최근 활동</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody data-rows></tbody>
+                    </table>
+                </div>
+                <div class="ad-paging" data-paging></div>
+            </div>
+            </div>
+
+            <!-- 목록 대신 열리는 화면들: 표준 요금 (admin-pricing.js) · 관리자·역할·작업 기록·내 정보 (admin-accounts.js) -->
+            <div class="ad-pricing" data-panel="pricing" hidden></div>
+            <div data-panel="admins" hidden></div>
+            <div data-panel="roles" hidden></div>
+            <div data-panel="audit" hidden></div>
+            <div data-panel="me" hidden></div>
+            <!-- 견적 상세: 목록에서 행을 누르면 이 자리에 열림 -->
+            <div class="ad-detail" data-detail hidden>
+                <div class="ad-page-header">
+                    <div>
+                        <button type="button" class="ad-back" data-back>← 목록으로</button>
+                        <h1 class="ad-page-title" data-detail-title>견적 상세</h1>
+                    </div>
+                    <div class="ad-actions">
+                        <button type="button" class="ad-btn" data-detail-refresh>새로고침</button>
+                        <a class="ad-btn" data-detail-newtab target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">새 탭으로 열기</a>
+                    </div>
+                </div>
+                <div class="qv ad-detail-body" data-detail-root></div>
+            </div>
+        </main>
+    </div>
+
+    <div class="ad-toast" data-toast hidden></div>
+    <script src="../js/quote-admin.js"></script>
+    <script src="../js/admin-pricing.js"></script>
+    <script src="../js/admin-accounts.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

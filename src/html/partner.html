@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>업체센터 | Korea Bus Charter</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <!-- 관리센터(admin.html)와 같은 화면 구성: 사이트 공통 스타일 위에 관리센터 스타일 -->
+    <link rel="stylesheet" href="../css/styles_v2.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 링크가 없거나 틀렸을 때: 메일로 링크 다시 받기 (가입·비밀번호 없음) -->
+    <main class="ad-login" data-login hidden>
+        <form class="ad-card ad-login-card" data-link-form>
+            <h1>K-BUS CHARTER 업체센터</h1>
+            <p data-login-msg>견적 요청을 받으신 메일 주소를 적어주세요. 그 주소로 업체센터 링크를 보내드립니다.</p>
+            <p class="ad-error" data-login-error hidden></p>
+            <input type="email" name="email" required maxlength="200" autocomplete="email" placeholder="example@company.co.kr" aria-label="업체 메일 주소">
+            <button type="submit" class="ad-btn ad-btn-primary">링크 받기</button>
+            <p class="ad-muted" data-link-result hidden></p>
+        </form>
+    </main>
+
+    <div data-app hidden>
+        <header class="ad-topbar">
+            <div class="ad-brand">
+                <button type="button" class="ad-menu-toggle" data-menu-toggle aria-label="메뉴">☰</button>
+                K-BUS CHARTER <small>업체센터</small>
+            </div>
+            <div class="ad-topbar-right">
+                <span class="ad-topbar-btn pc-who" data-who></span>
+            </div>
+        </header>
+
+        <nav class="ad-sidebar" data-sidebar>
+            <div class="ad-group-title">견적 · 운행</div>
+            <ul class="ad-nav">
+                <li><a href="#all" data-view="all">전체 <span class="ad-nav-count" data-count="all"></span></a></li>
+                <li><a href="#waiting" data-view="waiting">회신 필요 <span class="ad-nav-count alert" data-count="waiting"></span></a></li>
+                <li><a href="#replied" data-view="replied">보낸 견적 <span class="ad-nav-count" data-count="replied"></span></a></li>
+                <li><a href="#booked" data-view="booked">확정 운행 <span class="ad-nav-count" data-count="booked"></span></a></li>
+                <li><a href="#dispatch" data-view="dispatch">배차 정보 필요 <span class="ad-nav-count alert" data-count="dispatch"></span></a></li>
+                <li><a href="#past" data-view="past">지난 건 <span class="ad-nav-count" data-count="past"></span></a></li>
+            </ul>
+            <div class="ad-group-title">문의</div>
+            <p class="pc-contact" data-contact></p>
+        </nav>
+
+        <main class="ad-page">
+            <div data-list>
+                <div class="ad-page-header">
+                    <div>
+                        <h1 class="ad-page-title" data-title>전체</h1>
+                        <p class="ad-page-sub" data-updated></p>
+                    </div>
+                    <div class="ad-actions">
+                        <button type="button" class="ad-btn" data-refresh>새로고침</button>
+                        <button type="button" class="ad-btn" data-export>CSV 다운로드</button>
+                    </div>
+                </div>
+
+                <div class="ad-card ad-summary" data-summary></div>
+
+                <div class="ad-card">
+                    <div class="ad-toolbar">
+                        <div class="ad-tabs" data-tabs></div>
+                        <div class="ad-filters">
+                            <select class="ad-select" data-type aria-label="유형">
+                                <option value="">모든 유형</option>
+                                <option value="airport">공항 픽업·샌딩</option>
+                                <option value="transfer">1회 이동</option>
+                                <option value="day">하루 대절</option>
+                                <option value="multi">여러 날 대절</option>
+                                <option value="other">기타·미정</option>
+                            </select>
+                            <select class="ad-select" data-sort aria-label="정렬">
+                                <option value="trip">이용일 빠른 순</option>
+                                <option value="requested">최근 요청 순</option>
+                                <option value="activity">최근 활동 순</option>
+                            </select>
+                            <label class="ad-search">🔍<input type="search" data-search placeholder="접수번호, 지역, 차종"></label>
+                        </div>
+                    </div>
+                    <div class="ad-table-wrap">
+                        <table class="ad-table pc-table">
+                            <thead>
+                                <tr>
+                                    <th>요청</th>
+                                    <th>유형 · 이용일</th>
+                                    <th>인원 · 구간</th>
+                                    <th class="num">보낸 견적</th>
+                                    <th>상태</th>
+                                    <th>배차</th>
+                                    <th>최근 활동</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody data-rows></tbody>
+                        </table>
+                    </div>
+                    <div class="ad-paging" data-paging></div>
+                </div>
+            </div>
+
+            <!-- 상세: 목록에서 행을 누르면 이 자리에 열림 (#ref=접수번호) -->
+            <div class="ad-detail" data-detail hidden>
+                <div class="ad-page-header">
+                    <div>
+                        <button type="button" class="ad-back" data-back>← 목록으로</button>
+                        <h1 class="ad-page-title" data-detail-title>상세</h1>
+                    </div>
+                    <div class="ad-actions">
+                        <button type="button" class="ad-btn" data-detail-refresh>새로고침</button>
+                    </div>
+                </div>
+                <div class="qv ad-detail-body" data-detail-root></div>
+            </div>
+        </main>
+    </div>
+
+    <div class="ad-toast" data-toast hidden></div>
+    <script src="../js/partner.js"></script>
+</body>
+</html>

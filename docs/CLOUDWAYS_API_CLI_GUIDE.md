@@ -52,6 +52,10 @@ export CLOUDWAYS_API_KEY="발급한_API_키"
 
 ---
 
+## 앱별 Access Details
+
+- **앱 6265412** (wordpress-1574100-6265412) 작업 시: [CLOUDWAYS_ACCESS_APP_6265412.md](CLOUDWAYS_ACCESS_APP_6265412.md)
+
 ## 도메인 연결
 
 - **도메인 연결 전단계**부터 정리한 가이드: [CLOUDWAYS_DOMAIN_SETUP.md](CLOUDWAYS_DOMAIN_SETUP.md)

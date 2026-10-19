@@ -69,12 +69,12 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-background">
-            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1920&q=80" alt="韩国巴士包车服务" loading="lazy">
+            <img src="../assets/images/hero-bus.jpg" alt="韩国巴士包车服务" loading="lazy">
         </div>
         <div class="hero-content">
             <div class="hero-badge">数千名国际游客信赖的服务</div>
             <h1 class="hero-title">
-                <span>韩国巴士包车：巴士租赁及小型巴士租赁</span>
+                <span class="hero-line">韩国巴士包车：</span><span class="hero-line">巴士租赁及小型巴士租赁</span>
             </h1>
             <p class="hero-subtitle">韩国领先的巴士包车及带司机巴士租赁服务</p>
             <p class="hero-description">
@@ -85,7 +85,8 @@
                 <a href="#quote" class="btn btn-primary">立即获取报价</a>
             </div>
             <div class="hero-certifications">
-                <div class="cert-badge">韩国旅游发展局认证</div>
+                <div class="cert-badge">正式注册旅行社</div>
+                <div class="cert-badge">已投保旅行保证保险</div>
                 <div class="cert-badge">多语言服务</div>
             </div>
         </div>
@@ -95,7 +96,9 @@
     <section id="quote" class="quote-section">
         <div class="container">
             <h2 class="section-title">获取报价</h2>
-            <form class="quote-form" id="quoteForm">
+            <form class="quote-form" id="quoteForm" action="quote-submit.php" method="post">
+                <input type="hidden" name="lang" value="zh">
+                <div class="qf-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
                 <div class="form-group">
                     <label for="name">姓名</label>
                     <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
@@ -193,7 +196,7 @@
     <section class="why-section">
         <div class="container">
             <h2 class="section-title">带司机巴士租赁 - 韩国最佳价值</h2>
-            <p class="section-subtitle">我们专门为访问韩国的国际游客提供可靠、清洁、舒适的巴士租赁服务。<br>我们的多语言司机确保您在韩国全境的顺畅旅程。</p>
+            <p class="section-subtitle">我们专门为访问韩国的国际游客提供可靠、清洁、舒适的巴士租赁服务。<br>从预订到出发提醒，我们都用您的语言提供协助，让您在韩国各地安心出行。</p>
             <div class="features-grid">
                 <div class="feature-item">
                     <div class="feature-icon">✈️</div>
@@ -218,12 +221,12 @@
                 <div class="feature-item">
                     <div class="feature-icon">👔</div>
                     <h3 class="feature-title">门到门服务</h3>
-                    <p class="feature-description">韩国全境便捷的门到门服务。<br>专业多语言司机确保在您指定的地点准时接送。</p>
+                    <p class="feature-description">韩国全境便捷的门到门服务。<br>专业司机在您指定的地点准时接送。</p>
                 </div>
                 <div class="feature-item">
                     <div class="feature-icon">🛡️</div>
-                    <h3 class="feature-title">认证专业司机</h3>
-                    <p class="feature-description">完全持证、认证和投保的司机，对韩国道路和旅游景点有广泛了解。<br>许多司机会说英语、日语和中文。</p>
+                    <h3 class="feature-title">持证专业司机</h3>
+                    <p class="feature-description">由持有巴士驾驶资格的包车专业司机驾驶，<br>所有车辆均已投保。<br>您的要求我们会提前转达给司机。</p>
                 </div>
             </div>
         </div>
@@ -319,6 +322,7 @@
         
     </script>
     <script src="../js/script.js"></script>
+    <script src="../js/quote-form.js"></script>
     <script>
         // Remove hero-logo element if it exists
         document.addEventListener('DOMContentLoaded', function() {
@@ -340,87 +344,6 @@
         });
     </script>
     <script>
-        // Quote form submission
-        document.addEventListener('DOMContentLoaded', function() {
-            const quoteForm = document.getElementById('quoteForm');
-            if (quoteForm) {
-                quoteForm.addEventListener('submit', async function(e) {
-                e.preventDefault();
-                
-                const formData = new FormData(quoteForm);
-                const data = Object.fromEntries(formData);
-                
-                const submitButton = quoteForm.querySelector('button[type="submit"]');
-                const originalButtonText = submitButton ? submitButton.textContent : '获取报价';
-                
-                // Production(도메인 연결된 사이트)에서는 같은 오리진 PHP 프록시 사용 → CORS 없이 슬랙 알림 도달
-                const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '';
-                const webhookUrl = isLocal
-                    ? (typeof SLACK_WEBHOOK_URL !== 'undefined' && SLACK_WEBHOOK_URL && SLACK_WEBHOOK_URL !== 'YOUR_WEBHOOK_URL_HERE'
-                        ? SLACK_WEBHOOK_URL
-                        : 'http://localhost:8888/slack-webhook')
-                    : (window.location.origin + '/slack-webhook-proxy.php');
-                
-                if (isLocal && (typeof SLACK_WEBHOOK_URL === 'undefined' || !SLACK_WEBHOOK_URL || SLACK_WEBHOOK_URL === 'YOUR_WEBHOOK_URL_HERE')) {
-                    console.warn('⚠️ 本地: 请设置 SLACK_WEBHOOK_URL 或运行 scripts/slack_proxy.py (8888)');
-                }
-                
-                if (submitButton) { submitButton.disabled = true; submitButton.textContent = '发送中...'; }
-                
-                try {
-                    const slackMessage = {
-                        text: '🚌 新的报价请求已收到',
-                        blocks: [
-                            {
-                                type: 'header',
-                                text: { type: 'plain_text', text: '🚌 新的报价请求 - 中文' }
-                            },
-                            {
-                                type: 'section',
-                                fields: [
-                                    { type: 'mrkdwn', text: `*姓名:*\n${data.name || 'N/A'}` },
-                                    { type: 'mrkdwn', text: `*联系电话:*\n${data.contact || 'N/A'}` },
-                                    { type: 'mrkdwn', text: `*电子邮箱:*\n${data.email || 'N/A'}` },
-                                    { type: 'mrkdwn', text: `*提交时间:*\n${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Seoul' })}` }
-                                ]
-                            },
-                            {
-                                type: 'section',
-                                text: { type: 'mrkdwn', text: `*咨询内容:*\n\`\`\`${data.message || 'N/A'}\`\`\`` }
-                            },
-                            { type: 'divider' },
-                            {
-                                type: 'context',
-                                elements: [{ type: 'mrkdwn', text: `📧 回复至: <mailto:${data.email}|${data.email}>` }]
-                            }
-                        ]
-                    };
-                    
-                    const res = await fetch(webhookUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(slackMessage)
-                    });
-                    const result = res.ok ? await res.json().catch(() => ({})) : null;
-                    if (res.ok && (result === null || result.success !== false)) {
-                        showNotification('✅ 您的报价请求已成功发送！我们将尽快回复您！');
-                        quoteForm.reset();
-                    } else {
-                        const errBody = await res.text();
-                        console.error('Slack proxy error:', res.status, errBody);
-                        showNotification('❌ 发送失败。请稍后重试或通过邮件联系我们。', 'error');
-                    }
-                } catch (error) {
-                    console.error('Slack发送错误:', error);
-                    console.error('Error details:', error.message, error.stack);
-                    showNotification('❌ 发送时发生错误。请稍后重试。', 'error');
-                } finally {
-                    if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalButtonText; }
-                }
-            });
-            }
-        });
-
         // Language selector functionality
         const langToggle = document.getElementById('langToggle');
         const langDropdown = document.getElementById('langDropdown');

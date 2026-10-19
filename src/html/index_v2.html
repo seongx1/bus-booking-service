@@ -69,12 +69,12 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-background">
-            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1920&q=80" alt="Korea bus charter service" loading="lazy">
+            <img src="../assets/images/hero-bus.jpg" alt="Korea bus charter service" loading="lazy">
         </div>
         <div class="hero-content">
             <div class="hero-badge">Trusted by 1,000s of International Tourists</div>
             <h1 class="hero-title">
-                <span>Korea Bus Charter: Bus Hire & Minibus Hire</span>
+                <span class="hero-line">Korea Bus Charter:</span> <span class="hero-line">Bus Hire &amp; Minibus Hire</span>
             </h1>
             <p class="hero-subtitle">Korea's Leading Bus Charter & Bus Hire With Driver for Tourists</p>
             <p class="hero-description">
@@ -82,10 +82,11 @@
                 <span>Explore Korea with comfort and convenience</span>
             </p>
             <div class="hero-buttons">
-                <a href="#quote" class="btn btn-primary">Get Your Instant Quote</a>
+                <a href="#quote" class="btn btn-primary">Get Your Free Quote</a>
             </div>
             <div class="hero-certifications">
-                <div class="cert-badge">Korea Tourism Organization Certified</div>
+                <div class="cert-badge">Licensed Travel Agency in Korea</div>
+                <div class="cert-badge">Travel Guarantee Insurance</div>
                 <div class="cert-badge">Multilingual Service Available</div>
             </div>
         </div>
@@ -95,7 +96,9 @@
     <section id="quote" class="quote-section">
         <div class="container">
             <h2 class="section-title">Get a Quote</h2>
-            <form class="quote-form" id="quoteForm">
+            <form class="quote-form" id="quoteForm" action="quote-submit.php" method="post">
+                <input type="hidden" name="lang" value="en">
+                <div class="qf-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" placeholder="Enter your name" required>
@@ -193,7 +196,7 @@
     <section class="why-section">
         <div class="container">
             <h2 class="section-title">Hire a Bus With Driver - Best Value in Korea</h2>
-            <p class="section-subtitle">We specialize in serving international tourists visiting Korea with reliable, clean, and comfortable bus rental services. Our multilingual drivers ensure a smooth journey throughout Korea.</p>
+            <p class="section-subtitle">We specialize in serving international tourists visiting Korea with reliable, clean, and comfortable bus rental services. Our team supports you in your language from booking to departure, so you can travel Korea worry-free.</p>
             <div class="features-grid">
                 <div class="feature-item">
                     <div class="feature-icon">✈️</div>
@@ -218,12 +221,12 @@
                 <div class="feature-item">
                     <div class="feature-icon">👔</div>
                     <h3 class="feature-title">Door-to-Door Service</h3>
-                    <p class="feature-description">Convenient door-to-door service throughout Korea. Professional multilingual drivers ensure punctual pickups and drop-offs at your specified locations.</p>
+                    <p class="feature-description">Convenient door-to-door service throughout Korea. Professional drivers pick you up and drop you off on time at your specified locations.</p>
                 </div>
                 <div class="feature-item">
                     <div class="feature-icon">🛡️</div>
-                    <h3 class="feature-title">Certified Professional Drivers</h3>
-                    <p class="feature-description">Fully licensed, certified, and insured drivers with extensive knowledge of Korea's roads and tourist destinations. Many speak English, Japanese, and Chinese.</p>
+                    <h3 class="feature-title">Qualified Professional Drivers</h3>
+                    <p class="feature-description">Experienced charter bus drivers holding a Korean bus driver qualification, and every vehicle is fully insured. We pass your requests to the driver in advance.</p>
                 </div>
             </div>
         </div>
@@ -245,7 +248,7 @@
                 <div class="contact-item">
                     <div class="contact-icon">🌐</div>
                     <h3 class="contact-title">Get a Quote Online</h3>
-                    <p class="contact-description">Fill out our online form for an instant quote</p>
+                    <p class="contact-description">Fill out our online form for a free quote</p>
                     <a href="#quote" class="contact-link">Get Quote →</a>
                 </div>
             </div>
@@ -316,6 +319,7 @@
         window.SLACK_WEBHOOK_URL = SLACK_WEBHOOK_URL;
     </script>
     <script src="../js/script.js"></script>
+    <script src="../js/quote-form.js"></script>
     <script>
         // Remove hero-logo element if it exists
         document.addEventListener('DOMContentLoaded', function() {
@@ -337,91 +341,6 @@
         });
     </script>
     <script>
-        // Quote form submission - use existing booking form handler
-        document.addEventListener('DOMContentLoaded', function() {
-            const quoteForm = document.getElementById('quoteForm');
-            if (quoteForm) {
-                quoteForm.addEventListener('submit', async function(e) {
-                e.preventDefault();
-                
-                // Get form data
-                const formData = new FormData(quoteForm);
-                const data = Object.fromEntries(formData);
-                
-                // Submit button (선언을 맨 앞으로 해서 early return에서도 사용 가능)
-                const submitButton = quoteForm.querySelector('button[type="submit"]');
-                const originalButtonText = submitButton ? submitButton.textContent : 'Get Quote';
-                
-                // Production(도메인 연결된 사이트)에서는 같은 오리진 PHP 프록시 사용 → CORS 없이 슬랙 알림 도달
-                const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '';
-                const webhookUrl = isLocal
-                    ? (typeof SLACK_WEBHOOK_URL !== 'undefined' && SLACK_WEBHOOK_URL && SLACK_WEBHOOK_URL !== 'YOUR_WEBHOOK_URL_HERE'
-                        ? SLACK_WEBHOOK_URL
-                        : 'http://localhost:8888/slack-webhook')
-                    : (window.location.origin + '/slack-webhook-proxy.php');
-                
-                if (isLocal && (typeof SLACK_WEBHOOK_URL === 'undefined' || !SLACK_WEBHOOK_URL || SLACK_WEBHOOK_URL === 'YOUR_WEBHOOK_URL_HERE')) {
-                    console.warn('⚠️ Local: Set SLACK_WEBHOOK_URL or run scripts/slack_proxy.py (port 8888)');
-                }
-                
-                if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'Sending...'; }
-                
-                try {
-                    const slackMessage = {
-                        text: '🚌 New Quote Request from International Tourist',
-                        blocks: [
-                            {
-                                type: 'header',
-                                text: { type: 'plain_text', text: '🚌 New Quote Request - International Tourist' }
-                            },
-                            {
-                                type: 'section',
-                                fields: [
-                                    { type: 'mrkdwn', text: `*Name:*\n${data.name || 'N/A'}` },
-                                    { type: 'mrkdwn', text: `*Contact:*\n${data.contact || 'N/A'}` },
-                                    { type: 'mrkdwn', text: `*Email:*\n${data.email || 'N/A'}` },
-                                    { type: 'mrkdwn', text: `*Submitted:*\n${new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })}` }
-                                ]
-                            },
-                            {
-                                type: 'section',
-                                text: { type: 'mrkdwn', text: `*Inquiry:*\n\`\`\`${data.message || 'N/A'}\`\`\`` }
-                            },
-                            { type: 'divider' },
-                            {
-                                type: 'context',
-                                elements: [{ type: 'mrkdwn', text: `📧 Reply to: <mailto:${data.email}|${data.email}>` }]
-                            }
-                        ]
-                    };
-                    
-                    const res = await fetch(webhookUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(slackMessage)
-                    });
-                    const result = res.ok ? await res.json().catch(() => ({})) : null;
-                    if (res.ok && (result === null || result.success !== false)) {
-                        showNotification('✅ Your quote request has been sent successfully! We will respond to you shortly.');
-                        quoteForm.reset();
-                    } else {
-                        const errBody = await res.text();
-                        console.error('Slack proxy error:', res.status, errBody);
-                        showNotification('❌ Failed to send. Please try again or contact us by email.', 'error');
-                    }
-                } catch (error) {
-                    console.error('Slack sending error:', error);
-                    console.error('Error details:', error.message);
-                    if (!error.message.includes('Network error') && !error.message.includes('timeout')) {
-                        showNotification('❌ An error occurred while sending. Please try again later.', 'error');
-                    }
-                } finally {
-                    if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalButtonText; }
-                }
-            });
-            }
-        });
-
         // Language selector functionality
         const langToggle = document.getElementById('langToggle');
         const langDropdown = document.getElementById('langDropdown');

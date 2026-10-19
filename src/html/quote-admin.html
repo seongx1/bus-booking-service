@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <title>견적 관리 | Korea Bus Charter</title>
+    <script>
+        // 예전 담당자 링크(quote-admin.html?ref=...) → 관리센터 안의 상세로 (로그인으로 보호)
+        var ref = new URLSearchParams(location.search).get('ref') || '';
+        location.replace('admin.html' + (ref ? '#ref=' + encodeURIComponent(ref) : ''));
+    </script>
+</head>
+<body><p><a href="admin.html">관리센터로 이동</a></p></body>
+</html>

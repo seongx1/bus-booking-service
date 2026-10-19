@@ -1,0 +1,336 @@
+{
+  "_comment": "표준 요금 기본값 (2026-10-19 사용자 제공 단가, 부가세 별도). 관리센터 > 표준 요금에서 저장하면 quote-data/pricing.json 이 우선 적용됩니다. 하루 대절 = 하루 기본요금. 공항 픽업·샌딩·1회 이동(셔틀) = 편도 기본요금 + 운행 거리(km) × km당 요금 (왕복은 편도 2번). 할증 적용 후 부가세(vat_percent)를 더하고 천 원 단위 올림. 고객 화면·결제 금액은 부가세 포함. 유류비·톨비·주차비·기사 포함.",
+  "vehicles_order": [
+    "sedan",
+    "van7",
+    "van9",
+    "mini15",
+    "prem20",
+    "mini25",
+    "limo28",
+    "bus45"
+  ],
+  "rates": {
+    "sedan": {
+      "day": 210000,
+      "one_way": 100000,
+      "per_km": 500
+    },
+    "van7": {
+      "day": 280000,
+      "one_way": 100000,
+      "per_km": 500
+    },
+    "van9": {
+      "day": 350000,
+      "one_way": 200000,
+      "per_km": 1000
+    },
+    "mini15": {
+      "day": 350000,
+      "one_way": 200000,
+      "per_km": 1000
+    },
+    "prem20": {
+      "day": 600000,
+      "one_way": 600000,
+      "per_km": 1000
+    },
+    "mini25": {
+      "day": 350000,
+      "one_way": 250000,
+      "per_km": 1000
+    },
+    "limo28": {
+      "day": 500000,
+      "one_way": 500000,
+      "per_km": 1000
+    },
+    "bus45": {
+      "day": 400000,
+      "one_way": 400000,
+      "per_km": 1000
+    }
+  },
+  "vat_percent": 10,
+  "_comment_surcharge": "할증(%): 시즌(준성수기·성수기·극성수기 중 해당하는 가장 높은 단계)을 먼저 곱하고, 주말 요일이거나 한국 공휴일(자동, 대체공휴일 포함)이면 그 금액에 weekend_percent 를 한 번 더 곱함. 예: 10만 원 · 성수기 20% · 주말 10% → 12만 → 13만 2천. 요일 1=월 … 7=일",
+  "surcharge": {
+    "weekend_days": [
+      6,
+      7
+    ],
+    "weekend_percent": 10,
+    "holidays": true,
+    "seasons": [
+      {
+        "key": "shoulder",
+        "name": "준성수기",
+        "percent": 5,
+        "periods": [
+          {
+            "from": "2027-04-01",
+            "to": "2027-05-31"
+          }
+        ]
+      },
+      {
+        "key": "peak",
+        "name": "성수기",
+        "percent": 10,
+        "periods": [
+          {
+            "from": "2027-07-15",
+            "to": "2027-08-25"
+          }
+        ]
+      },
+      {
+        "key": "super",
+        "name": "극성수기",
+        "percent": 20,
+        "periods": [
+          {
+            "from": "2027-07-25",
+            "to": "2027-08-10"
+          }
+        ]
+      }
+    ]
+  },
+  "_comment_rules": "min_days_ahead: 출발까지 이 일수보다 가까우면 견적 요청. max_vehicles: 이보다 많은 대수는 견적 요청. road_factor: 거리 API가 없을 때 직선거리 보정.",
+  "min_days_ahead": 2,
+  "max_vehicles": 2,
+  "round_to": 1000,
+  "road_factor": 1.3,
+  "zones": {
+    "seoul": {
+      "lat": 37.5665,
+      "lng": 126.978,
+      "name": {
+        "en": "Seoul",
+        "ko": "서울",
+        "ja": "ソウル",
+        "zh": "首尔"
+      }
+    },
+    "incheon": {
+      "lat": 37.4563,
+      "lng": 126.7052,
+      "name": {
+        "en": "Incheon (Songdo, Bupyeong)",
+        "ko": "인천 (송도·부평)",
+        "ja": "仁川（松島・富平）",
+        "zh": "仁川（松岛·富平）"
+      }
+    },
+    "gg_north": {
+      "lat": 37.6584,
+      "lng": 126.832,
+      "name": {
+        "en": "Gyeonggi North (Goyang, Paju, Uijeongbu)",
+        "ko": "경기 북부 (고양·파주·의정부)",
+        "ja": "京畿北部（高陽・坡州・議政府）",
+        "zh": "京畿北部（高阳·坡州·议政府）"
+      }
+    },
+    "gg_south": {
+      "lat": 37.2636,
+      "lng": 127.0286,
+      "name": {
+        "en": "Gyeonggi South (Suwon, Seongnam, Yongin)",
+        "ko": "경기 남부 (수원·성남·용인)",
+        "ja": "京畿南部（水原・城南・龍仁）",
+        "zh": "京畿南部（水原·城南·龙仁）"
+      }
+    },
+    "gapyeong": {
+      "lat": 37.8315,
+      "lng": 127.5106,
+      "name": {
+        "en": "Gapyeong / Nami Island",
+        "ko": "가평·남이섬",
+        "ja": "加平・南怡島",
+        "zh": "加平·南怡岛"
+      }
+    },
+    "chuncheon": {
+      "lat": 37.8813,
+      "lng": 127.7298,
+      "name": {
+        "en": "Chuncheon",
+        "ko": "춘천",
+        "ja": "春川",
+        "zh": "春川"
+      }
+    },
+    "pyeongchang": {
+      "lat": 37.655,
+      "lng": 128.671,
+      "name": {
+        "en": "Pyeongchang (ski resorts)",
+        "ko": "평창 (스키장)",
+        "ja": "平昌（スキー場）",
+        "zh": "平昌（滑雪场）"
+      }
+    },
+    "gangneung": {
+      "lat": 37.7519,
+      "lng": 128.8761,
+      "name": {
+        "en": "Gangneung",
+        "ko": "강릉",
+        "ja": "江陵",
+        "zh": "江陵"
+      }
+    },
+    "sokcho": {
+      "lat": 38.207,
+      "lng": 128.5918,
+      "name": {
+        "en": "Sokcho / Seoraksan",
+        "ko": "속초·설악산",
+        "ja": "束草・雪岳山",
+        "zh": "束草·雪岳山"
+      }
+    },
+    "daejeon": {
+      "lat": 36.3504,
+      "lng": 127.3845,
+      "name": {
+        "en": "Daejeon",
+        "ko": "대전",
+        "ja": "大田",
+        "zh": "大田"
+      }
+    },
+    "jeonju": {
+      "lat": 35.8242,
+      "lng": 127.148,
+      "name": {
+        "en": "Jeonju",
+        "ko": "전주",
+        "ja": "全州",
+        "zh": "全州"
+      }
+    },
+    "gwangju": {
+      "lat": 35.1595,
+      "lng": 126.8526,
+      "name": {
+        "en": "Gwangju",
+        "ko": "광주",
+        "ja": "光州",
+        "zh": "光州"
+      }
+    },
+    "yeosu": {
+      "lat": 34.7604,
+      "lng": 127.6622,
+      "name": {
+        "en": "Yeosu",
+        "ko": "여수",
+        "ja": "麗水",
+        "zh": "丽水"
+      }
+    },
+    "andong": {
+      "lat": 36.5684,
+      "lng": 128.7294,
+      "name": {
+        "en": "Andong",
+        "ko": "안동",
+        "ja": "安東",
+        "zh": "安东"
+      }
+    },
+    "daegu": {
+      "lat": 35.8714,
+      "lng": 128.6014,
+      "name": {
+        "en": "Daegu",
+        "ko": "대구",
+        "ja": "大邱",
+        "zh": "大邱"
+      }
+    },
+    "gyeongju": {
+      "lat": 35.8562,
+      "lng": 129.2247,
+      "name": {
+        "en": "Gyeongju",
+        "ko": "경주",
+        "ja": "慶州",
+        "zh": "庆州"
+      }
+    },
+    "ulsan": {
+      "lat": 35.5384,
+      "lng": 129.3114,
+      "name": {
+        "en": "Ulsan",
+        "ko": "울산",
+        "ja": "蔚山",
+        "zh": "蔚山"
+      }
+    },
+    "busan": {
+      "lat": 35.1796,
+      "lng": 129.0756,
+      "name": {
+        "en": "Busan",
+        "ko": "부산",
+        "ja": "釜山",
+        "zh": "釜山"
+      }
+    },
+    "jeju": {
+      "lat": 33.4996,
+      "lng": 126.5312,
+      "island": "jeju",
+      "name": {
+        "en": "Jeju City",
+        "ko": "제주시",
+        "ja": "済州市",
+        "zh": "济州市"
+      }
+    },
+    "seogwipo": {
+      "lat": 33.2541,
+      "lng": 126.56,
+      "island": "jeju",
+      "name": {
+        "en": "Seogwipo / Jungmun",
+        "ko": "서귀포·중문",
+        "ja": "西帰浦・中文",
+        "zh": "西归浦·中文"
+      }
+    }
+  },
+  "airports": {
+    "icn1": {
+      "lat": 37.4492,
+      "lng": 126.451
+    },
+    "icn2": {
+      "lat": 37.4686,
+      "lng": 126.433
+    },
+    "gmp": {
+      "lat": 37.5583,
+      "lng": 126.7906
+    },
+    "pus": {
+      "lat": 35.1795,
+      "lng": 128.9382
+    },
+    "cju": {
+      "lat": 33.5104,
+      "lng": 126.4914,
+      "island": "jeju"
+    },
+    "port": {
+      "lat": 37.3402,
+      "lng": 126.6038
+    }
+  }
+}

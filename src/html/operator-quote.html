@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>업체 견적 회신 | Korea Bus Charter</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="../css/styles_v2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="op-page">
+    <section class="quote-section">
+        <div class="container">
+            <h1 class="section-title">업체 견적 회신</h1>
+            <p class="op-lead">아래 요청 내용을 확인하시고, 정해진 양식으로 견적을 보내주세요. 고객 연락처는 확정 후 전달드립니다.</p>
+
+            <div class="quote-form op-card">
+                <div class="op-status" data-status>요청 내용을 불러오는 중...</div>
+                <div data-request hidden>
+                    <p class="qf-subhead">요청 내용 <span class="op-ref" data-ref></span></p>
+                    <pre class="op-sheet" data-sheet></pre>
+                    <details class="op-itinerary" data-itinerary-box hidden>
+                        <summary>고객 일정 원문 보기</summary>
+                        <pre data-itinerary></pre>
+                    </details>
+                </div>
+            </div>
+
+            <form class="quote-form op-card qf" id="operatorForm" hidden>
+                <p class="qf-legend"><span class="qf-req-mark">*</span> 필수 입력</p>
+                <p class="qf-subhead is-required">배차 가능 여부</p>
+                <div class="qf-checks">
+                    <label class="checkbox-label"><input type="radio" name="availability" value="available" required> 가능</label>
+                    <label class="checkbox-label"><input type="radio" name="availability" value="partial"> 조건부 가능 (아래 메모에 조건)</label>
+                    <label class="checkbox-label"><input type="radio" name="availability" value="unavailable"> 불가</label>
+                </div>
+
+                <div data-when="quote">
+                    <div class="form-row qf-row-3">
+                        <div class="form-group"><label for="op-vehicle_type">차종</label>
+                            <select id="op-vehicle_type" name="vehicle_type" required>
+                                <option value="">선택</option>
+                                <option value="sedan">기사 포함 세단</option>
+                                <option value="van7">7인승 미니밴</option>
+                                <option value="van9">9인승 프리미엄 밴</option>
+                                <option value="mini15">15인승 미니버스</option>
+                                <option value="prem20">20인승 프리미엄 버스</option>
+                                <option value="mini25">25인승 미니버스</option>
+                                <option value="limo28">28인승 우등·리무진 버스</option>
+                                <option value="bus45">44·45인승 대형버스</option>
+                                <option value="other">기타 (메모에 기재)</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="op-vehicle_count">대수</label><input type="number" id="op-vehicle_count" name="vehicle_count" min="1" max="50" value="1" required></div>
+                        <div class="form-group"><label for="op-total_price">총액 (원)</label>
+                            <input type="text" id="op-total_price" name="total_price" inputmode="numeric" autocomplete="off" required placeholder="예: 125만">
+                            <small class="op-hint" data-price-preview></small>
+                        </div>
+                    </div>
+                    <div class="form-group"><label for="op-vehicle_mix">차량 구성이 섞이면</label><input type="text" id="op-vehicle_mix" name="vehicle_mix" maxlength="200" placeholder="예: 대형버스 3대 + 25인승 미니버스 1대"></div>
+                    <div class="qf-checks"><span class="qf-checks-label">총액에 포함된 항목을 모두 체크 (체크 안 한 항목은 별도 청구로 봅니다)</span>
+                        <label class="checkbox-label"><input type="checkbox" name="incl_fuel" value="1"> 유류비</label>
+                        <label class="checkbox-label"><input type="checkbox" name="incl_tolls" value="1"> 톨비</label>
+                        <label class="checkbox-label"><input type="checkbox" name="incl_parking" value="1"> 주차비</label>
+                        <label class="checkbox-label"><input type="checkbox" name="incl_insurance" value="1"> 보험</label>
+                        <label class="checkbox-label"><input type="checkbox" name="incl_vat" value="1"> 부가세</label>
+                        <label class="checkbox-label" data-multi-only><input type="checkbox" name="incl_driver_meals" value="1"> 기사 식대</label>
+                        <label class="checkbox-label" data-multi-only><input type="checkbox" name="incl_driver_lodging" value="1"> 기사 숙박</label>
+                    </div>
+
+                    <details class="op-more">
+                        <summary>추가 정보 (선택) · 연식, 사진, 공항 대기, 초과 요금, 예약금, 취소 규정</summary>
+                        <div class="form-group"><label for="op-vehicle_year">연식</label><input type="number" id="op-vehicle_year" name="vehicle_year" min="1990" max="2035" placeholder="예: 2022"></div>
+                        <div class="form-group"><label for="op-photos_url">차량 사진 링크</label><input type="url" id="op-photos_url" name="photos_url" placeholder="구글 드라이브, 네이버 MYBOX 등 공유 링크"></div>
+                        <div class="form-group"><label for="op-extra_costs">포함되지 않은 비용 메모</label><input type="text" id="op-extra_costs" name="extra_costs" maxlength="500" placeholder="예: 기사 숙박 1박 8만원 별도"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="op-base_hours">1일 기본 운행 시간</label><input type="number" id="op-base_hours" name="base_hours" min="1" max="24" placeholder="예: 10"></div>
+                            <div class="form-group"><label for="op-overtime_rate">초과 시간당 요금 (원)</label><input type="text" id="op-overtime_rate" name="overtime_rate" inputmode="numeric" placeholder="예: 50,000 또는 5만"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="op-free_wait_min">공항 무료 대기 (분)</label><input type="number" id="op-free_wait_min" name="free_wait_min" min="0" max="600" placeholder="예: 60"></div>
+                            <div class="form-group"><label for="op-night_surcharge">심야·새벽 할증</label><input type="text" id="op-night_surcharge" name="night_surcharge" maxlength="100" placeholder="예: 22시 이후 3만원"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="op-deposit_percent">예약금 (%)</label><input type="number" id="op-deposit_percent" name="deposit_percent" min="0" max="100" placeholder="예: 30"></div>
+                            <div class="form-group"><label for="op-valid_until">견적 유효기간</label><input type="date" id="op-valid_until" name="valid_until"></div>
+                        </div>
+                        <div class="form-group"><label for="op-cancel_policy">취소 규정</label><textarea id="op-cancel_policy" name="cancel_policy" rows="2" maxlength="1000" placeholder="예: 7일 전까지 전액 환불, 3일 전까지 50%, 이후 환불 불가"></textarea></div>
+                    </details>
+                </div>
+
+                <div class="form-group" data-when="unavailable" hidden><label for="op-reason">불가 사유</label><input type="text" id="op-reason" name="reason" maxlength="500" placeholder="예: 해당 날짜 전 차량 배차 완료"></div>
+                <div class="form-group"><label for="op-notes" data-notes-label>메모</label><textarea id="op-notes" name="notes" rows="2" maxlength="1000" placeholder="예: 연식 2022년, 공항 무료 대기 60분"></textarea></div>
+                <p class="op-error-box" data-errors hidden></p>
+
+                <p class="qf-subhead">회신 업체</p>
+                <div class="form-row">
+                    <div class="form-group"><label for="op-company">업체명</label><input type="text" id="op-company" name="company" required maxlength="100" autocomplete="organization"></div>
+                    <div class="form-group"><label for="op-contact_name">담당자</label><input type="text" id="op-contact_name" name="contact_name" required maxlength="50" autocomplete="name"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="op-contact_phone">연락처</label><input type="tel" id="op-contact_phone" name="contact_phone" required maxlength="30" autocomplete="tel"></div>
+                    <div class="form-group"><label for="op-contact_email">이메일</label><input type="email" id="op-contact_email" name="contact_email" maxlength="200" autocomplete="email"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">견적 보내기</button>
+            </form>
+        </div>
+    </section>
+    <script src="../js/operator-form.js"></script>
+</body>
+</html>

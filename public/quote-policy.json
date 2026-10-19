@@ -1,0 +1,44 @@
+{
+  "_comment": "고객에게 보이는 견적 정책. 견적 폼(quote-form.js)과 확인 메일(quote-submit.php)이 함께 읽습니다. 항목 키: vehicle, driver, fuel, tolls, parking, insurance, vat, driver_meals, driver_lodging, overtime, entrance_fees, guide",
+  "included": [
+    "vehicle",
+    "driver",
+    "fuel",
+    "tolls",
+    "parking",
+    "insurance"
+  ],
+  "extra": [
+    "overtime",
+    "entrance_fees"
+  ],
+  "_comment_multi_day": "여러 날 대절의 기사 식대·숙박을 견적에 포함하면 multi_day_included 에, 고객 부담이면 multi_day_extra 에 넣으세요. 정해지기 전에는 둘 다 비워두면 표시하지 않습니다.",
+  "multi_day_included": [],
+  "multi_day_extra": [],
+  "_comment_dates": "enabled 를 true 로 바꾸면 확인 메일에 출발일 기준 날짜로 계산한 안내가 들어갑니다. 아래 값은 예시이므로 실제 규정으로 바꾼 뒤 켜세요.",
+  "deposit": {
+    "enabled": false,
+    "percent": 30,
+    "balance_days_before": 7
+  },
+  "cancellation": {
+    "enabled": false,
+    "tiers": [
+      {
+        "days_before": 30,
+        "refund_percent": 100
+      },
+      {
+        "days_before": 7,
+        "refund_percent": 50
+      }
+    ]
+  },
+  "_comment_payment": "예약 확정 메일에 들어가는 결제 안내 (예: 계좌, PayPal 링크, 예약금 기한). 비워두면 표시하지 않고, 건마다 관리센터에서 따로 적을 수도 있습니다.",
+  "payment": {
+    "en": "",
+    "ko": "",
+    "ja": "",
+    "zh": ""
+  }
+}

@@ -6,12 +6,20 @@ config/config.js
 public/slack_webhook_config.php
 dist/slack_webhook_config.php
 
+# 견적 접수 설정·백업 데이터 (서버에서만 생성, Git 제외)
+public/quote_config.php
+dist/quote_config.php
+public/quote-data/
+dist/quote-data/
+
 # Cloudways API 키 (절대 커밋 금지)
 .env
 .env.local
 
 # Cloudways 배포용 인증 정보 문서 (로컬 전용)
 **/CLOUDWAYS_인증정보.md
+# Cloudways 앱 6265412 Access Details 비밀번호 (로컬 전용)
+dev/CLOUDWAYS_APP_6265412_CREDENTIALS.env
 
 # 배포용 venv (paramiko)
 .venv_deploy
@@ -52,3 +60,6 @@ __pycache__/
 
 # 대용량 보관 파일 (로컬만)
 dev/archive/기타/*.zip
+
+# 로컬 미리보기 빌드 (scripts/dev-php.sh)
+.preview/
